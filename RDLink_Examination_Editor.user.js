@@ -24,11 +24,11 @@ if(document.querySelector('.cke_wysiwyg_frame') !=null){ //「通常表示」か
         if(iframe_doc){
 
             if(!iframe_doc[listen]){
-                iframe_doc.addEventListener('click', check_link);
+                iframe_doc.addEventListener('click', open_repo);
                 iframe_doc[listen]=true; }}
 
 
-        function check_link(event){
+        function open_repo(event){
             let targetElement=
                 event.target instanceof Element ? event.target : event.target.parentElement;
             let link_card=targetElement?.closest('.ogpCard_link');
@@ -46,8 +46,8 @@ if(document.querySelector('.cke_wysiwyg_frame') !=null){ //「通常表示」か
                     let to_url='https://github.com/'+ owner;
                     window.open(to_url, '_blank'); }
 
-            }} // check_link()
+            }} // open_repo()
 
-        } // if(editor_iframe)
+    } // if(editor_iframe)
 
 } // if(document.querySelector('.cke_wysiwyg_frame') !=null)
